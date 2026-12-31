@@ -1,12 +1,11 @@
 # name-cn-index-v1 —— Steam appid → 中文名 索引（分发副本）
 
-> **源文件与构建流程在私有仓库** `SmallRob/steam-userscripts` 的 `data-hub/scripts/build-name-cn-index.js`。
 > 本目录是**分发副本**，供油猴脚本通过 jsDelivr 拉取。
-> 改流程：先改源脚本并跑通，再覆盖本目录的副本。
+> 构建流程不入本仓；更新时覆盖本目录的副本即可。
 
 ## 是什么
 
-把 data-hub 里**已确证是中文**的游戏名按 Steam appid 索引，给插件做「零请求取中文名」兜底。
+把**已确证是中文**的游戏名按 Steam appid 索引，给插件做「零请求取中文名」兜底。
 解决的场景：hub 不可达 / 未配置 hub / 首屏抢跑 / 不想为一个名字打一次 appdetails。
 
 ## 文件
@@ -59,7 +58,7 @@
 jsDelivr（**用 `@main`，不要钉 commit**）：
 
 ```
-https://cdn.jsdelivr.net/gh/SmallRob/steam-namespace@main/data/name-cn-index-v1.json
+https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace@main/data/name-cn-index-v1.json
 ```
 
 这里是**数据**索引，每天随 hub 同步变化 —— 钉死某个 commit 就等于永远停在发布当天的条数。
@@ -82,13 +81,7 @@ jsDelivr 对分支引用缓存约 12 小时，配合客户端 7 天 TTL + `diges
 
 ## 重新生成
 
-```bash
-node data-hub/scripts/build-name-cn-index.js --emit=namespace --out=C:/workspace/steam-namespace/data
-# 同源脚本不带 --emit 时仍输出到 <dataDir>/exports/name-cn-index/（本地调试用）
-```
-
-前置条件：先跑 `node data-hub/scripts/clean-name-cn.js --apply` 完成英文污染清洗，
-**否则等于把英文名当中文名分发给所有插件**（这也是当初先清洗后导出的原因）。
+构建流程不入本仓（仅分发成品）；产出后覆盖本目录的 `name-cn-index-v1*.json` 即可。
 
 ## 变更记录
 

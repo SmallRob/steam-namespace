@@ -1,8 +1,7 @@
 # hltb-index-v1 —— HLTB ↔ Steam appid 索引（分发副本）
 
-> **源文件与构建流程在私有仓库** `SmallRob/steam-userscripts` 的 `hltb-scraper/` 目录。
-> 本目录是**分发副本**，供油猴脚本 / 浏览器扩展通过 jsDelivr 拉取。
-> 改流程：先改源文件并跑测试，再覆盖本目录的副本。
+> 本目录是**分发副本**（成品数据），供油猴脚本 / 浏览器扩展通过 jsDelivr 拉取。
+> 构建流程与源文件不入本仓；更新时直接覆盖本目录的副本即可。
 
 ## 是什么
 
@@ -73,36 +72,16 @@ Steam 全量 82,494 个 appid 中 **99.90% 是偶数**（只有 86 个奇数）�
 
 ## 重新构建
 
-在私有仓库 `SmallRob/steam-userscripts` 根目录：
-
-```bash
-# ① 从匹配表生成 appmap（hltbId + appid）
-python3 -c "
-import csv, json
-with open('/tmp/full-appmap.jsonl','w') as w:
-    for r in csv.DictReader(open('hltb-scraper/hltb-steam-map.csv')):
-        if r.get('steamAppid'):
-            w.write(json.dumps({'hltbId':int(r['hltbId']),'appid':int(r['steamAppid']),'name':r.get('name','')})+'\n')
-"
-
-# ② 构建（--unmatched 用于产出参考分布，抵消年代偏差）
-node hltb-scraper/build-index.js --mode appid \
-     --appmap /tmp/full-appmap.jsonl \
-     --unmatched hltb-scraper/hltb-steam-unmatched.jsonl \
-     --outdir <steam-namespace>/data \
-     --prefix hltb-index-v1
-```
-
-构建脚本幂等：重复执行产出相同内容（`builtAt` 时间戳除外）。
+构建流程不入本仓（仅分发成品）；产出后覆盖本目录的 `hltb-index-v1.*.json` 与 `manifest` / `reference` 即可。
 
 ## 消费方
 
 `steam-game-library-viewer` 的 `PTW_HOST.hltb`（v2.32.0）：
 
 ```
-https://cdn.jsdelivr.net/gh/SmallRob/steam-namespace@main/data/hltb-index-v1.{0..7}.json
-https://cdn.jsdelivr.net/gh/SmallRob/steam-namespace@main/data/hltb-index-v1.manifest.json
-https://cdn.jsdelivr.net/gh/SmallRob/steam-namespace@main/data/hltb-index-v1.reference.json
+https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace@main/data/hltb-index-v1.{0..7}.json
+https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace@main/data/hltb-index-v1.manifest.json
+https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace@main/data/hltb-index-v1.reference.json
 ```
 
 CDN 根路径可用 GM 值 `sglv_hltb_base` 覆盖（自建镜像 / 换源）。

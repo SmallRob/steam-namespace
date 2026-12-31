@@ -1,8 +1,7 @@
 # market-ratio-index-v1 —— 跨平台挂刀比价 ID 索引（分发副本）
 
-> **源脚本在私有仓库** `SmallRob/steam-userscripts` 的 `scripts-tools/build-market-ratio-index.js`。
 > 本目录是**分发副本**，供油猴脚本（steam-market-enhancer v1.9.0+）通过 jsDelivr 拉取。
-> 改流程：先改源脚本并跑通，再覆盖本目录副本。
+> 构建流程不入本仓；更新时覆盖本目录副本即可。
 > 数据源：[SteamTradingSite-ID-Mapper](https://github.com/EricZhu-42/SteamTradingSite-ID-Mapper)（CC BY 4.0，2026-05 仍活跃维护）。
 
 ## 是什么

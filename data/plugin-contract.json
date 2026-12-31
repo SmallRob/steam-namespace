@@ -19,8 +19,8 @@
     "writer": "shared/sglv-plugin-host.lib.js → __PLUGIN_HOST__.registerPlugin({id, name, family})",
     "reader": "steam-ai-agent → getInstalledPlugins 工具",
     "hostLib": {
-      "source": "SmallRob/steam-userscripts（私有）shared/sglv-plugin-host.lib.js",
-      "cdn": "https://cdn.jsdelivr.net/gh/SmallRob/steam-namespace@main/libs/sglv-plugin-host.lib.js",
+      "source": "shared/sglv-plugin-host.lib.js",
+      "cdn": "https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace@main/libs/sglv-plugin-host.lib.js",
       "version": "0.3.0"
     },
     "notes": [
@@ -315,9 +315,9 @@
     },
     "steamCommunity": "Steam 社区「用户脚本 10+ 件套」发布帖",
     "cdn": {
-      "note": "lib 与 data 的分发副本（公开仓 SmallRob/steam-namespace），jsDelivr 加速",
-      "libs": "https://cdn.jsdelivr.net/gh/SmallRob/steam-namespace@main/libs/",
-      "data": "https://cdn.jsdelivr.net/gh/SmallRob/steam-namespace@main/data/",
+      "note": "lib 与 data 的分发副本（公开仓 steamplus-kit/steam-namespace），jsDelivr 加速",
+      "libs": "https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace@main/libs/",
+      "data": "https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace@main/data/",
       "pinNote": "需要立即生效时把 @main 换成 commit SHA（@main 有最长 12h 的 CDN 缓存）"
     }
   }

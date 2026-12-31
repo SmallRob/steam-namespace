@@ -12,8 +12,8 @@
 // ==/UserScript==
 
 // ============================================================================
-// ⚠️ 这是**分发副本**（公开仓 SmallRob/steam-namespace），供 @require 走 CDN。
-//    源文件：SmallRob/steam-userscripts（私有仓）shared/sglv-plugin-host.lib.js
+// ⚠️ 这是**分发副本**（公开仓 steamplus-kit/steam-namespace），供 @require 走 CDN。
+//    源文件：shared/sglv-plugin-host.lib.js
 //    同步流程：先改源文件并跑 `node shared/run-tests.js`，再覆盖本副本。
 //    本副本头部横幅与源文件一致，勿单独手改（下次同步会被覆盖）。
 //    版本契约：data/plugin-contract.json

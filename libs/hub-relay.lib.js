@@ -5,7 +5,7 @@
  *       （观测中转库），并可选地批量读取 hub 已有详情做首屏预填。
  *
  * 平台化约定（与 sglv-plugin-host / saa-auth 同族）：
- *   · 源在本仓 shared/；分发副本在 SmallRob/steam-namespace（@require 钉 commit）
+ *   · 源在 shared/；分发副本在本仓（@require 钉 commit）
  *   · 零依赖：鉴权复用宿主 @require 的 window.SAAAuth（设备私钥/会话/签名）
  *   · 缺 SAAAuth / GM_* → 静默禁用（enabled() 恒 false，绝不抛错）
  *

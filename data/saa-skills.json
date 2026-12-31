@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "updatedAt": "2026-10-20",
-  "source": "data-hub/skills",
-  "note": "SAA 技能库（**生成物**）—— 由 data-hub/skills/*/SKILL.md 编译而来，是浏览器 agent 读技能（readSkill 工具）的 CDN 兜底副本（@resource saaSkills）。唯一事实来源在私有仓 steam-userscripts 的 data-hub/skills/<id>/SKILL.md；改技能请改源文件后运行 node steam-ai-agent/scripts/build-skills.js 重新生成，再把本文件分发到 steam-namespace 的 data/saa-skills.json。",
+  "source": "skills",
+  "note": "SAA 技能库（**生成物**）—— 浏览器端 agent 读技能的 CDN 兜底副本（@resource saaSkills）。本文件为分发副本；修改请改源文件后重新生成。",
   "skills": [
     {
       "id": "hub-skill",
